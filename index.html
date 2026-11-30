@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Calculadora</title>
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            margin-top: 80px;
+            background: #eee;
+        }
+        .calculadora {
+            background: #333;
+            width: 240px;
+            padding: 15px;
+            margin: auto;
+            border-radius: 10px;
+        }
+        #visor {
+            width: 95%;
+            height: 40px;
+            font-size: 25px;
+            text-align: right;
+            margin-bottom: 10px;
+        }
+        .botoes {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 5px;
+        }
+        button {
+            height: 50px;
+            font-size: 20px;
+            cursor: pointer;
+        }
+        .operacao {
+            background: yellow;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="calculadora">
+        <input type="text" id="visor" readonly>
+
+        <div class="botoes">
+
+            <button onclick="adicionar('7')">7</button>
+            <button onclick="adicionar('8')">8</button>
+            <button onclick="adicionar('9')">9</button>
+            <button class="operacao" onclick="adicionar('/')">/</button>
+            <button onclick="adicionar('4')">4</button>
+            <button onclick="adicionar('5')">5</button>
+            <button onclick="adicionar('6')">6</button>
+            <button class="operacao" onclick="adicionar('*')">*</button>
+            <button onclick="adicionar('1')">1</button>
+            <button onclick="adicionar('2')">2</button>
+            <button onclick="adicionar('3')">3</button>
+            <button class="operacao" onclick="adicionar('-')">-</button>
+            <button onclick="limpar()">C</button>
+            <button onclick="adicionar('0')">0</button>
+            <button class="operacao" onclick="calcular()">=</button>
+            <button class="operacao" onclick="adicionar('+')">+</button>
+
+        </div>
+
+    </div>
+
+    <script>
+
+        function adicionar(valor) {
+    		let visor = document.getElementById("visor");
+    		let operadores = "+-*/";
+    		let ultimo = visor.value.slice(-1);
+
+    		if (operadores.includes(valor)) {
+
+        		if (visor.value === "") return;
+
+                	if (operadores.includes(ultimo)) {
+            			visor.value = visor.value.slice(0, -1) + valor;
+            			return;
+        		}
+    		}
+    		visor.value += valor;
+	}
+
+        function limpar() {
+        	document.getElementById("visor").value = "";
+       }
+
+        function calcular() {
+    	     	let visor = document.getElementById("visor");
+    		let operadores = "+-*/";
+    		let ultimo = visor.value.slice(-1);
+
+  		if (visor.value === "" || operadores.includes(ultimo)) return;
+
+    		visor.value = eval(visor.value);
+	}
+
+    </script>
+
+</body>
+</html>
