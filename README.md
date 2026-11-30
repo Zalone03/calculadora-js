@@ -2,9 +2,7 @@
 
 Uma calculadora simples feita com HTML, CSS e JavaScript puro. Faz as quatro operações básicas e usa a função `eval()` para calcular o resultado.
 
-🔗 **Acesse online:** https://SEU-USUARIO.github.io/calculadora-js/
-
-📁 **Repositório:** https://github.com/SEU-USUARIO/calculadora-js
+🔗 **Acesse online:** https://zalone03.github.io/calculadora-js/
 
 ## A atividade
 
